@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>GD_Design</title>
+  <meta name="description" content="Лёгкий одностраничник с красивыми эффектами, иконками соцсетей и формой связи." />
+  <meta name="theme-color" content="#6ee7f9" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Лёгкий одностраничник" />
+  <meta property="og:description" content="Красивые эффекты, соцсети, форма связи." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0f1221;
+      --bg2:#11162a;
+      --text:#e8ecff;
+      --muted:#a6afd1;
+      --accent:#6ee7f9;
+      --accent2:#a78bfa;
+      --card:rgba(255,255,255,.06);
+      --glass:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.15);
+      --success:#22c55e;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1000px 600px at 10% -10%, #1a1f3d 0, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #202850 0, transparent 60%),
+        linear-gradient(120deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      scroll-behavior:smooth;
+    }
+    /* Ambient orb */
+    body::before{
+      content:"";
+      position:fixed; inset:-20% -20% auto -20%;
+      height:80vh;
+      background:conic-gradient(from 0deg, var(--accent), transparent 30%, var(--accent2), transparent 70%);
+      filter:blur(90px) saturate(130%);
+      opacity:.25;
+      animation:spin 50s linear infinite;
+      pointer-events:none;
+      transform-origin:center;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .container{width:min(1100px,92%); margin-inline:auto}
+
+    /* Nav */
+    .nav{
+      position:sticky; top:0; z-index:20;
+      background:linear-gradient(to bottom, rgba(10,12,24,.7), rgba(10,12,24,.2));
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.6rem; font-weight:700; letter-spacing:.3px;
+    }
+    .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow:0 0 18px rgba(110,231,249,.6)}
+    .nav a{color:var(--text); text-decoration:none; opacity:.9}
+    .menu{display:flex; gap:1rem}
+    .menu a{font-weight:500; padding:.4rem .7rem; border-radius:8px; transition:background .2s, opacity .2s}
+    .menu a:hover{background:var(--glass); opacity:1}
+
+    /* Hero */
+    .hero{padding:120px 0 70px}
+    .hero .lead{color:var(--muted); max-width:720px; margin:0 auto 24px; font-size:1.05rem}
+    h1{
+      margin:0 0 14px;
+      font-size:clamp(34px, 6vw, 56px);
+      line-height:1.08;
+      letter-spacing:.2px;
+    }
+    .gtext{
+      background:linear-gradient(45deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .cta{display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:22px}
+    .btn{
+      appearance:none; border:0; cursor:pointer; border-radius:12px;
+      padding:.9rem 1.1rem; font-weight:600; letter-spacing:.2px;
+      color:#06101a; background:linear-gradient(135deg, var(--accent), #67d6ff);
+      box-shadow:0 10px 24px rgba(110,231,249,.2), inset 0 1px 0 rgba(255,255,255,.3);
+      transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 16px 32px rgba(110,231,249,.22)}
+    .btn:active{transform:translateY(0); filter:saturate(110%)}
+    .btn-outline{
+      background:transparent; color:var(--text);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+    .btn-outline:hover{background:var(--glass)}
+    .hero-card{
+      margin-top:42px; border:1px solid var(--border); background:var(--card);
+      border-radius:16px; padding:18px; display:flex; align-items:center; gap:14px; justify-content:center;
+    }
+    .hero-card small{color:var(--muted)}
+
+    /* Sections */
+    section{padding:70px 0}
+    .sec-title{font-size:clamp(22px,3.6vw,30px); margin:0 0 18px}
+    .sec-sub{color:var(--muted); margin:0 0 26px}
+    .grid{display:grid; gap:16px}
+    @media (min-width:760px){ .grid.cols-3{grid-template-columns:repeat(3,1fr)} .grid.cols-2{grid-template-columns:repeat(2,1fr)} }
+
+    /* Cards */
+    .card{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border-radius:16px; padding:18px;
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      will-change:transform;
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.25); border-color:rgba(255,255,255,.25)}
+    .icon{
+      width:40px; height:40px; border-radius:10px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(110,231,249,.25), rgba(167,139,250,.25));
+      border:1px solid var(--border);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+    }
+    .card h3{margin:12px 0 6px; font-size:1.1rem}
+    .muted{color:var(--muted)}
+
+    /* Contact */
+    .contact{
+      display:grid; gap:18px; grid-template-columns:1fr; align-items:start;
+    }
+    @media (min-width:900px){ .contact{grid-template-columns:1.1fr .9fr} }
+    form{
+      border:1px solid var(--border); background:var(--card);
+      border-radius:16px; padding:18px;
+    }
+    label{display:block; font-weight:600; margin:.2rem 0 .35rem}
+    input, textarea{
+      width:100%; color:var(--text); background:rgba(255,255,255,.04);
+      border:1px solid var(--border); border-radius:12px; padding:.8rem .9rem;
+      outline:none; transition:border-color .2s, background .2s;
+    }
+    textarea{min-height:140px; resize:vertical}
+    input:focus, textarea:focus{border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.06)}
+    .form-row{display:grid; gap:12px}
+    @media (min-width:640px){ .form-row{grid-template-columns:1fr 1fr} }
+
+    .socials{display:flex; gap:.6rem; flex-wrap:wrap}
+    .soc{
+      width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+      border:1px solid var(--border); background:rgba(255,255,255,.04);
+      transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+    .soc:hover{transform:translateY(-2px); background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.26)}
+    .soc img{width:20px; height:20px; display:block; filter:drop-shadow(0 2px 8px rgba(110,231,249,.25))}
+
+    .note{color:var(--muted); font-size:.92rem}
+    .success, .error{margin-top:10px; font-weight:600}
+    .success{color:var(--success)} .error{color:var(--danger)}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(12px) scale(.98); transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1; transform:none}
+
+    /* Back to top */
+    #toTop{
+      position:fixed; right:16px; bottom:16px; z-index:50;
+      width:42px; height:42px; border-radius:12px;
+      border:1px solid var(--border); background:rgba(255,255,255,.06);
+      display:grid; place-items:center; opacity:0; pointer-events:none; transition:.2s;
+    }
+    #toTop.show{opacity:1; pointer-events:auto}
+    #toTop svg{width:18px; height:18px; stroke:var(--text)}
+
+    /* Accessibility & motion */
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="dot"></span> <a href="#home">GD_Design</a></div>
+      <nav class="menu" aria-label="Главная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container hero">
+    <h1 class="reveal">Создаю <span class="gtext">лёгкие и красивые</span> одностраничники</h1>
+    <p class="lead reveal" style="transition-delay:.06s">
+      Анимации без тяжёлых библиотек, быстрая загрузка, адаптив для мобильных и удобная связь одним кликом.
+    </p>
+    <div class="cta reveal" style="transition-delay:.12s">
+      <a href="#contact" class="btn">Написать мне</a>
+    </div>
+    <div class="hero-card reveal" style="transition-delay:.18s">
+      <div class="icon" aria-hidden="true">✨</div>
+      <small>Плавные эффекты, стекло-морфизм, ховер-оживление и проявление при прокрутке</small>
+    </div>
+  </main>
+
+  <section id="about" class="container">
+    <h2 class="sec-title reveal">Немного обо мне</h2>
+    <div class="grid cols-2">
+      <div class="card reveal">
+        <p>Делаю быстрые и продуманные сайты с фокусом на UX, аккуратную типографику и детали. Люблю минимализм, который работает.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.06s">
+        <ul class="muted" style="margin:0; padding-left:18px">
+          <li>Семантичная верстка и базовое SEO</li>
+          <li>Оптимизация изображений и шрифтов</li>
+          <li>Анимации без лагов и лишних скриптов</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2 class="sec-title reveal">Свяжитесь со мной</h2>
+    <div class="contact">
+      <form id="contact-form" class="reveal" autocomplete="on" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="name@email.com" required />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" placeholder="Коротко о задаче" required></textarea>
+        </div>
+        <!-- honeypot -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+        <div style="display:flex; gap:.6rem; align-items:center; margin-top:14px; flex-wrap:wrap">
+          <button class="btn" type="submit">Отправить</button>
+          <button class="btn btn-outline" type="button" id="copyEmail">Скопировать email</button>
+          <span class="note">Письмо откроется в вашем почтовом клиенте</span>
+        </div>
+        <div id="formStatus" aria-live="polite"></div>
+      </form>
+
+      <div class="card reveal" style="transition-delay:.06s">
+        <h3 style="margin:0 0 10px">Соцсети</h3>
+        <p class="muted" style="margin:0 0 12px">Пишите там, где удобнее</p>
+        <div class="socials">
+          <a class="soc" href="https://t.me/Dredrik_GD" target="_blank" rel="noopener" aria-label="Telegram">
+            <img alt="" src="https://cdn.simpleicons.org/telegram/ffffff" />
+          </a>
+          <a class="soc" href="https://instagram.com/nonefrees" target="_blank" rel="noopener" aria-label="Instagram">
+            <img alt="" src="https://cdn.simpleicons.org/instagram/ffffff" />
+          </a>
+          <a class="soc" href="https://github.com/groymen167" target="_blank" rel="noopener" aria-label="GitHub">
+            <img alt="" src="https://cdn.simpleicons.org/github/ffffff" />
+          </a>
+          <a class="soc" href="mailto:mair05dag@gmail.com" aria-label="Email">
+            <img alt="" src="https://cdn.simpleicons.org/minutemailer/ffffff" />
+          </a>
+        </div>
+        <div class="note" style="margin-top:12px">
+          Email: <a href="mailto:mair05dag@gmail.com">mair05dag@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container" style="padding:40px 0 70px">
+    <div class="hero-card">
+      <small>© <span id="year"></span> Mair.S — сделано с любовью к скорости и эстетике</small>
+    </div>
+  </footer>
+
+  <button id="toTop" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+    // Настройки
+    const EMAIL_TO = "mair05dag@gmail.com"; // ← замените на ваш email
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Back to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=> {
+      const show = window.scrollY > 500;
+      toTop.classList.toggle('show', show);
+    });
+    toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact: mailto отправка без бэкенда
+    const form = document.getElementById('contact-form');
+    const statusBox = document.getElementById('formStatus');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      if (fd.get('_gotcha')) return; // honeypot
+      const name = (fd.get('name')||'').toString().trim();
+      const email = (fd.get('email')||'').toString().trim();
+      const message = (fd.get('message')||'').toString().trim();
+
+      if(!name || !email || !message){
+        statusBox.innerHTML = '<div class="error">Пожалуйста, заполните все поля</div>';
+        return;
+      }
+      if(EMAIL_TO.includes('yourdomain.com')){
+        statusBox.innerHTML = '<div class="error">Укажите ваш email в константе EMAIL_TO</div>';
+        return;
+      }
+
+      const subject = encodeURIComponent(`Сообщение с сайта от ${name}`);
+      const body = encodeURIComponent(`Имя: ${name}\nEmail: ${email}\n\n${message}`);
+      const link = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
+      // Открываем почтовый клиент
+      window.location.href = link;
+      statusBox.innerHTML = '<div class="success">Открывается ваш почтовый клиент. Если не открылся — напишите на ' + EMAIL_TO + '</div>';
+      form.reset();
+    });
+
+    // Copy email button
+    document.getElementById('copyEmail').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(EMAIL_TO);
+        statusBox.innerHTML = '<div class="success">Email скопирован: ' + EMAIL_TO + '</div>';
+      }catch{
+        statusBox.innerHTML = '<div class="error">Не удалось скопировать. Скопируйте вручную: ' + EMAIL_TO + '</div>';
+      }
+    });
+  </script>
+</body>
+</html>
